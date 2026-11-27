@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "THGNN-AML (Full)",
+    "minority_f1": 0.7236,
+    "pr_auc": 0.8132,
+    "roc_auc": 0.9801,
+    "precision": 0.7347,
+    "recall": 0.7129,
+    "recall_at_0_5pct": 0.1485,
+    "recall_at_1pct": 0.297,
+    "best_threshold": 0.6073,
+    "train_time_sec": 40.4
+  },
+  {
+    "variant": "w/o Entity Link",
+    "minority_f1": 0.7707,
+    "pr_auc": 0.8274,
+    "roc_auc": 0.9842,
+    "precision": 0.7596,
+    "recall": 0.7822,
+    "recall_at_0_5pct": 0.1485,
+    "recall_at_1pct": 0.2871,
+    "best_threshold": 0.5634,
+    "train_time_sec": 33.65
+  },
+  {
+    "variant": "w/o Continuous Time2Vec",
+    "minority_f1": 0.7437,
+    "pr_auc": 0.818,
+    "roc_auc": 0.9829,
+    "precision": 0.7551,
+    "recall": 0.7327,
+    "recall_at_0_5pct": 0.1485,
+    "recall_at_1pct": 0.297,
+    "best_threshold": 0.5399,
+    "train_time_sec": 38.2
+  },
+  {
+    "variant": "w/o Channel Gate",
+    "minority_f1": 0.7327,
+    "pr_auc": 0.8132,
+    "roc_auc": 0.9822,
+    "precision": 0.7327,
+    "recall": 0.7327,
+    "recall_at_0_5pct": 0.1485,
+    "recall_at_1pct": 0.297,
+    "best_threshold": 0.5688,
+    "train_time_sec": 36.03
+  }
+]

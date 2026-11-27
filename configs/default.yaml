@@ -1,0 +1,89 @@
+project:
+  name: "THGNN-AML"
+  seed: 42
+
+data:
+  channels:
+    - "ACH"
+    - "Wire"
+    - "Cheque"
+    - "Credit Card"
+    - "Cash"
+    - "Bitcoin"
+    - "Reinvestment"
+  typologies:
+    - "FAN-OUT"
+    - "FAN-IN"
+    - "CYCLE"
+    - "SCATTER-GATHER"
+    - "GATHER-SCATTER"
+    - "BIPARTITE"
+    - "STACK"
+    - "RANDOM"
+  split_ratios:
+    train: 0.60
+    val: 0.20
+    test: 0.20
+
+synthetic:
+  num_transactions: 15000
+  num_accounts: 1200
+  num_entities: 450
+  num_banks: 25
+  illicit_ratio_target: 0.045
+
+modes:
+  synthetic:
+    data_dir: "data/synthetic"
+    cache_dir: "data/cache/synthetic"
+    artifacts_dir: "artifacts"
+    batch_size: 1024
+    eval_batch_size: 2048
+    epochs: 3
+    homo_epochs: 3
+    lr: 0.003
+    weight_decay: 0.0001
+    hidden_dim: 48
+    time_dim: 16
+    channel_dim: 12
+    dropout: 0.2
+    k1_neighbors: 8
+    k2_neighbors: 4
+    k_entity_siblings: 4
+    use_amp: false
+    num_workers: 0
+
+  kaggle_full:
+    data_dir: "/kaggle/input/ibm-transactions-for-anti-money-laundering-aml"
+    cache_dir: "/kaggle/working/cache/kaggle_full"
+    artifacts_dir: "/kaggle/working/artifacts"
+    batch_size: 4096
+    eval_batch_size: 8192
+    epochs: 10
+    homo_epochs: 8
+    lr: 0.0015
+    weight_decay: 0.0001
+    hidden_dim: 128
+    time_dim: 32
+    channel_dim: 24
+    dropout: 0.25
+    k1_neighbors: 16
+    k2_neighbors: 8
+    k_entity_siblings: 8
+    use_amp: true
+    num_workers: 2
+
+loss:
+  type: "focal"
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  bce_pos_weight: 20.0
+
+lightgbm:
+  n_estimators: 400
+  learning_rate: 0.05
+  num_leaves: 63
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_samples: 30
+

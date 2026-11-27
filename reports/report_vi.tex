@@ -1,0 +1,115 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{xcolor}
+\geometry{margin=2.5cm}
+
+\title{\textbf{Khai phá và Phát hiện Mạng lưới Rửa tiền trên Giao dịch Đa kênh\\sử dụng Mạng Nơ-ron Đồ thị Không đồng nhất theo Thời gian (THGNN-AML)}}
+\author{Đồ án Môn học: Khai phá và Phân tích Dữ liệu}
+\date{Tháng 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Phát hiện mạng lưới rửa tiền (Anti-Money Laundering -- AML) trên giao dịch tài chính đa kênh là bài toán khai phá dữ liệu đầy thách thức do tỷ lệ mất cân bằng lớp cực đoan ($\sim 0.1\%$), tính đa đồ thị có hướng, và hành vi chuyển dịch vốn qua nhiều kênh thanh toán (\textit{Cash, ACH, Wire, Cheque, Credit Card, Bitcoin}) trong thời gian ngắn. Các nghiên cứu tiên tiến gần đây như \texttt{IBM/Multi-GNN} (AAAI 2024) và \texttt{FraudGT} (ICAIF 2024) đã cải thiện mạnh mẽ GNN trên đa đồ thị có hướng, nhưng vẫn bỏ sót liên kết đồng sở hữu thực thể (\texttt{Entity ID}), đánh mất khoảng thời gian liên tục $\Delta t$ khi chỉ dùng thứ tự cổng rời rạc, và chưa phân tích hiệu quả trên từng mẫu hình rửa tiền. Báo cáo này đề xuất kiến trúc lai \textbf{THGNN-AML} kết hợp: (1) Khai phá đặc trưng đồ thị thời gian không rò rỉ tương lai bằng \texttt{Polars}; (2) Liên kết thực thể không đồng nhất \texttt{Entity--Account--Bank}; (3) Mã hóa thời gian liên tục \texttt{Time2Vec} và cổng lọc nhiễu đa kênh 2 chiều (\textit{Bidirectional Channel-Gated Attention}); cùng (4) Hệ thống phân rã hậu nghiệm theo 8 mẫu hình rửa tiền và API chấm điểm trạng thái thời gian thực.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Giới thiệu Bài toán và Đóng góp Chính}
+Rửa tiền hiện đại không còn diễn ra qua một giao dịch đơn lẻ mà được tổ chức thành các chuỗi phân lớp (\textit{layering}) xuyên qua nhiều ngân hàng, nhiều tài khoản vỏ bọc thuộc cùng chủ sở hữu và nhiều kênh thanh toán khác nhau. Khi các phương pháp học máy dạng bảng truyền thống (LightGBM trên đặc trưng giao dịch đơn) chỉ nhìn thấy từng cạnh rời rạc, chúng thường bỏ sót các vòng lặp khép kín (\textit{Cycle}) hoặc mạng lưới tán-thu (\textit{Scatter-Gather}).
+
+Đóng góp chính của đồ án gồm 4 trụ cột:
+\begin{enumerate}
+    \item \textbf{Khai phá thực thể không đồng nhất (\textit{Entity-Aware Heterogeneity}):} Tích hợp bảng \texttt{HI-Small\_Accounts.csv} để kết nối các tài khoản đồng sở hữu (\texttt{Entity ID}) xuyên ngân hàng.
+    \item \textbf{Cổng chú ý đa kênh nhạy thời gian liên tục:} Thay thế thứ tự cổng rời rạc bằng mã hóa $\Phi(\log(1+\Delta t))$ kết hợp cổng lọc nhiễu phụ thuộc kênh thanh toán (\texttt{Payment Format}) và truyền tin 2 chiều (\textit{Reverse Message Passing}).
+    \item \textbf{Mô hình lai Khai phá Đặc trưng + GNN (\textit{Hybrid Data Mining}):} Trích xuất đặc trưng tốc độ dòng tiền (\texttt{1h/6h/24h}), tỷ lệ trung chuyển (\textit{pass-through ratio}) và Shannon entropy đa kênh hoàn toàn nhân quả ($t' < t$) bằng \texttt{Polars}.
+    \item \textbf{Đánh giá phân rã 8 Typologies \& Triển khai Full-Stack:} Đánh giá Recall riêng biệt cho 8 mẫu rửa tiền trong \texttt{HI-Small\_Patterns.txt}, trực quan hóa ma trận chuyển kênh và đóng gói dịch vụ FastAPI + Streamlit.
+\end{enumerate}
+
+\section{Tổng quan Nghiên cứu Liên quan (Related Work)}
+Các nghiên cứu và hệ thống mã nguồn mở tiêu biểu (2023--2026) chia làm 4 hướng chính:
+\begin{itemize}
+    \item \textbf{Directed Multigraph GNNs (\texttt{IBM/Multi-GNN}, AAAI 2024; \texttt{FraudGT}, ICAIF 2024):} Bổ sung truyền tin ngược, đánh số cổng, Ego ID và Edge Gating giúp nâng Minority F1 của GIN trên \texttt{HI-Small} từ $28.70\%$ lên $64.79\%$ (\texttt{Multi-GIN}) và $68.16\%$ (\texttt{Multi-PNA}). Tuy nhiên, các repo này coi tài khoản là đỉnh đồng nhất (bỏ qua \texttt{Entity ID}) và rời rạc hóa thời gian.
+    \item \textbf{Streaming Subgraph Mining + GBDT (\texttt{Graph Feature Preprocessor}, IBM ICAIF 2024):} Khai phá các thống kê đồ thị con theo cửa sổ thời gian đưa vào LightGBM, đạt tốc độ cao trên CPU nhưng phụ thuộc vào mẫu thủ công.
+    \item \textbf{Heterogeneous GNNs (\texttt{Johannessen \& Jullum}, JFDS 2025):} Kết hợp đỉnh khách hàng, công ty và tài khoản trên đồ thị ngân hàng DNB, chứng minh giá trị của thông tin đồng sở hữu nhưng mô hình hóa đồ thị ở trạng thái tĩnh.
+    \item \textbf{Temporal Gated Attention (\texttt{GTAN/RGTAN}, AAAI 2023 / TKDE):} Ứng dụng cơ chế cổng chú ý theo thời gian cho gian lận thẻ tín dụng.
+\end{itemize}
+
+\section{Dữ liệu IBM HI-Small và Khai phá Đặc trưng Nhân quả}
+\subsection{Cấu trúc dữ liệu và Phân chia theo Thời gian}
+Bộ dữ liệu \texttt{IBM Transactions for AML (HI-Small)} gồm khoảng $5.08$ triệu giao dịch qua 7 kênh thanh toán (\textit{ACH, Wire, Cheque, Credit Card, Cash, Bitcoin, Reinvestment}), 15 loại tiền tệ và 8 mẫu hình rửa tiền có nhãn trong \texttt{HI-Small\_Patterns.txt}. Để phản ánh đúng môi trường thực tế và tránh rò rỉ tương lai, dữ liệu được sắp xếp theo \texttt{Timestamp} và chia nghiêm ngặt $60\%$ Huấn luyện -- $20\%$ Kiểm định -- $20\%$ Kiểm tra (\textit{Temporal Split}).
+
+\subsection{Khai phá Đặc trưng Đồ thị -- Thời gian bằng Polars}
+Toàn bộ đặc trưng tại thời điểm $t$ chỉ tổng hợp các giao dịch thỏa $t' < t$ (sử dụng cửa sổ trượt \texttt{closed="left"} và \texttt{join\_asof} lùi trên các cụm thời gian rời rạc):
+\begin{itemize}
+    \item \textbf{Vận tốc giao dịch:} Số lượng và tổng giá trị USD gửi/nhận trong các cửa sổ $1\text{h}, 6\text{h}, 24\text{h}$.
+    \item \textbf{Tỷ lệ tài khoản trung gian (\textit{Mule Pass-Through Ratio}):} $\log\left(1 + \frac{\text{Out}_{24\text{h}} + \text{Amt}_t}{\text{In}_{24\text{h}} + 1}\right)$.
+    \item \textbf{Entropy đa kênh (\textit{Channel Shannon Entropy}):} $H(u, t) = -\sum_{c} p_c \log p_c$ đo lường hành vi luân chuyển qua nhiều kênh bất thường.
+    \item \textbf{Tín hiệu thực thể:} Cờ tự giao dịch cùng chủ sở hữu (\texttt{same\_entity\_flag}), giao dịch xuyên ngân hàng (\texttt{cross\_bank\_flag}) và số lượng tài khoản thuộc cùng \texttt{Entity ID}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig5_feature_importance.png}
+    \caption{Xếp hạng độ quan trọng các đặc trưng đồ thị -- thời gian từ LightGBM (Gain).}
+\end{figure}
+
+\section{Kiến trúc Đề xuất: THGNN-AML}
+Mỗi tài khoản $u$ được tổng hợp từ 2 chặng láng giềng nhân quả ($t_{\text{hop2}} < t_{\text{hop1}} < t$) theo cả chiều gửi (\textit{Outgoing}) và chiều nhận (\textit{Reverse Incoming}) thông qua \textbf{Vectorized CSR Temporal Sampler} thuần PyTorch:
+\begin{align}
+    \mathbf{z}_{\Delta t} &= \left[\sin(\boldsymbol{\omega} \log(1 + \Delta t) + \mathbf{b}) \;\|\; \cos(\boldsymbol{\omega} \log(1 + \Delta t) + \mathbf{b})\right] \\
+    \mathbf{g}_{uv}^{(c)} &= \sigma\left(\mathbf{W}_g \left[\mathbf{e}_{uv} \;\|\; \mathbf{E}_{\text{ch}}(c) \;\|\; \mathbf{z}_{\Delta t}\right]\right) \\
+    \mathbf{m}_{u \leftarrow v} &= \mathbf{g}_{uv}^{(c)} \odot \text{GELU}\left(\mathbf{W}_m \left[\mathbf{h}_v \;\|\; \mathbf{e}_{uv} \;\|\; \mathbf{E}_{\text{ch}}(c) \;\|\; \mathbf{z}_{\Delta t}\right]\right)
+\end{align}
+Sau bước truyền tin 2 chiều, biểu diễn $\mathbf{h}_u$ được hợp nhất có điều kiện với ngữ cảnh của các tài khoản anh em chung \texttt{Entity ID} ($\mathbf{h}_{\text{ent}}$) qua cổng thực thể trước khi đưa vào tầng phân loại cạnh tối ưu bằng \textbf{Binary Focal Loss} ($\alpha=0.75, \gamma=2.0$).
+
+\section{Thực nghiệm, Ablation Study và Phân tích Hậu nghiệm}
+Hệ thống được đối sánh qua 4 cấp độ mô hình và 3 biến thể cắt bỏ thành phần (\textit{Ablation Study}). Các bảng số liệu chi tiết được tự động đồng bộ sau khi chạy pipeline:
+
+\input{generated_tables.tex}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig1_benchmark_comparison.png}
+    \caption{So sánh hiệu năng qua 4 cấp độ mô hình trên tập Kiểm tra.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig2_ablation_study.png}
+    \caption{Phân tích đóng góp từng thành phần trong Ablation Study.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig3_typology_recall_heatmap.png}
+    \caption{Tỷ lệ phát hiện (Recall) của từng mô hình trên 8 mẫu hình rửa tiền.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/fig4_cross_channel_transitions.png}
+    \caption{Ma trận xác suất chuyển đổi kênh thanh toán $P(\text{Out} \mid \text{In})$ trong chuỗi rửa tiền.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig6_laundering_case_study.png}
+    \caption{Nghiên cứu điển hình: Mạng lưới rửa tiền đa kênh được THGNN-AML phát hiện.}
+\end{figure}
+
+\section{Kết luận và Hướng Phát triển}
+Đồ án đã xây dựng thành công quy trình khai phá dữ liệu đồ thị thời gian không đồng nhất từ tiền xử lý nhân quả bằng \texttt{Polars}, huấn luyện \texttt{THGNN-AML} bằng lấy mẫu CSR thuần PyTorch tối ưu \texttt{AMP fp16} trên GPU, cho đến hệ thống chấm điểm trạng thái \texttt{FastAPI} và giao diện điều tra \texttt{Streamlit}. Kết quả cho thấy việc kết hợp liên kết đồng sở hữu thực thể, thời gian liên tục và cổng lọc nhiễu đa kênh giúp nâng cao rõ rệt khả năng phát hiện các chuỗi rửa tiền phức tạp như \textit{Cycle} và \textit{Scatter-Gather}.
+
+\end{document}
+

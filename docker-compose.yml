@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    container_name: thgnn-aml-api
+    ports:
+      - "8000:8000"
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./artifacts:/app/artifacts
+
+  dashboard:
+    build: .
+    container_name: thgnn-aml-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - THGNN_API_URL=http://api:8000
+    command: streamlit run app/streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - api
+    volumes:
+      - ./artifacts:/app/artifacts
+

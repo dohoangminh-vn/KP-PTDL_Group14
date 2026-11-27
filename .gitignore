@@ -1,0 +1,43 @@
+# Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Data & large caches
+data/raw/
+data/cache/
+data/synthetic/
+artifacts/checkpoints/
+*.parquet
+*.pt
+*.pkl
+*.npz
+*.zip
+
+# Keep committed lightweight model & metrics for instant API/Dashboard/CI
+!artifacts/models/
+!artifacts/models/thgnn_aml.pt
+!artifacts/metrics/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+

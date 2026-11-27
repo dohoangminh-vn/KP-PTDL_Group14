@@ -1,0 +1,17 @@
+{
+  "mode": "synthetic",
+  "hidden_dim": 48,
+  "time_dim": 16,
+  "channel_dim": 12,
+  "dropout": 0.2,
+  "k1_neighbors": 8,
+  "k2_neighbors": 4,
+  "k_entity_siblings": 4,
+  "meta": {
+    "num_transactions": 15000,
+    "num_accounts": 1200,
+    "num_entities": 425,
+    "num_illicit": 544
+  },
+  "best_threshold": 0.6072748899459839
+}

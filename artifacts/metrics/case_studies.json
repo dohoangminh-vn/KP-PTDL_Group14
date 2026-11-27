@@ -1,0 +1,818 @@
+[
+  {
+    "case_id": 1,
+    "typology": "SCATTER-GATHER",
+    "anchor_tx_id": 12140,
+    "anchor_thgnn_prob": 0.7916,
+    "anchor_raw_lgb_prob": 0.2033,
+    "nodes": [
+      {
+        "id": 244,
+        "label": "105_8000013E",
+        "entity_id": 125
+      },
+      {
+        "id": 964,
+        "label": "120_80000032",
+        "entity_id": 84
+      },
+      {
+        "id": 1006,
+        "label": "120_80000438",
+        "entity_id": 102
+      },
+      {
+        "id": 605,
+        "label": "112_80000203",
+        "entity_id": 72
+      },
+      {
+        "id": 154,
+        "label": "103_8000019B",
+        "entity_id": 275
+      },
+      {
+        "id": 1016,
+        "label": "121_80000100",
+        "entity_id": 346
+      }
+    ],
+    "edges": [
+      {
+        "tx_id": 12102,
+        "src": "105_8000013E",
+        "dst": "120_80000032",
+        "src_id": 244,
+        "dst_id": 964,
+        "amount_usd": 6997.76,
+        "channel": "ACH",
+        "ts_sec": 1662962100,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.0973,
+        "thgnn_prob": 0.2614
+      },
+      {
+        "tx_id": 12107,
+        "src": "105_8000013E",
+        "dst": "120_80000438",
+        "src_id": 244,
+        "dst_id": 1006,
+        "amount_usd": 7100.32,
+        "channel": "ACH",
+        "ts_sec": 1662962400,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.1136,
+        "thgnn_prob": 0.6494
+      },
+      {
+        "tx_id": 12111,
+        "src": "105_8000013E",
+        "dst": "112_80000203",
+        "src_id": 244,
+        "dst_id": 605,
+        "amount_usd": 7392.6,
+        "channel": "ACH",
+        "ts_sec": 1662962700,
+        "y": 1,
+        "pattern_type": "OTHER_ILLICIT",
+        "raw_lgb_prob": 0.309,
+        "thgnn_prob": 0.7116
+      },
+      {
+        "tx_id": 12116,
+        "src": "105_8000013E",
+        "dst": "103_8000019B",
+        "src_id": 244,
+        "dst_id": 154,
+        "amount_usd": 7342.94,
+        "channel": "ACH",
+        "ts_sec": 1662963000,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.313,
+        "thgnn_prob": 0.6972
+      },
+      {
+        "tx_id": 12122,
+        "src": "120_80000032",
+        "dst": "121_80000100",
+        "src_id": 964,
+        "dst_id": 1016,
+        "amount_usd": 6787.82,
+        "channel": "Wire",
+        "ts_sec": 1662963600,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.1611,
+        "thgnn_prob": 0.6285
+      },
+      {
+        "tx_id": 12127,
+        "src": "120_80000438",
+        "dst": "121_80000100",
+        "src_id": 1006,
+        "dst_id": 1016,
+        "amount_usd": 6887.33,
+        "channel": "Bitcoin",
+        "ts_sec": 1662964020,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.2089,
+        "thgnn_prob": 0.7795
+      },
+      {
+        "tx_id": 12133,
+        "src": "112_80000203",
+        "dst": "121_80000100",
+        "src_id": 605,
+        "dst_id": 1016,
+        "amount_usd": 7170.83,
+        "channel": "Wire",
+        "ts_sec": 1662964440,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.1348,
+        "thgnn_prob": 0.7839
+      },
+      {
+        "tx_id": 12140,
+        "src": "103_8000019B",
+        "dst": "121_80000100",
+        "src_id": 154,
+        "dst_id": 1016,
+        "amount_usd": 7122.68,
+        "channel": "Bitcoin",
+        "ts_sec": 1662964860,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.2033,
+        "thgnn_prob": 0.7916
+      }
+    ]
+  },
+  {
+    "case_id": 2,
+    "typology": "BIPARTITE",
+    "anchor_tx_id": 12423,
+    "anchor_thgnn_prob": 0.782,
+    "anchor_raw_lgb_prob": 0.3749,
+    "nodes": [
+      {
+        "id": 956,
+        "label": "119_80000390",
+        "entity_id": 383
+      },
+      {
+        "id": 1007,
+        "label": "121_80000012",
+        "entity_id": 351
+      },
+      {
+        "id": 1183,
+        "label": "124_800002B8",
+        "entity_id": 316
+      },
+      {
+        "id": 1097,
+        "label": "123_80000061",
+        "entity_id": 35
+      },
+      {
+        "id": 1084,
+        "label": "122_80000354",
+        "entity_id": 365
+      }
+    ],
+    "edges": [
+      {
+        "tx_id": 12392,
+        "src": "119_80000390",
+        "dst": "121_80000012",
+        "src_id": 956,
+        "dst_id": 1007,
+        "amount_usd": 4091.75,
+        "channel": "Cheque",
+        "ts_sec": 1662985800,
+        "y": 1,
+        "pattern_type": "BIPARTITE",
+        "raw_lgb_prob": 0.0807,
+        "thgnn_prob": 0.2162
+      },
+      {
+        "tx_id": 12405,
+        "src": "119_80000390",
+        "dst": "124_800002B8",
+        "src_id": 956,
+        "dst_id": 1183,
+        "amount_usd": 4091.75,
+        "channel": "ACH",
+        "ts_sec": 1662986340,
+        "y": 1,
+        "pattern_type": "BIPARTITE",
+        "raw_lgb_prob": 0.0605,
+        "thgnn_prob": 0.661
+      },
+      {
+        "tx_id": 12410,
+        "src": "123_80000061",
+        "dst": "121_80000012",
+        "src_id": 1097,
+        "dst_id": 1007,
+        "amount_usd": 4091.75,
+        "channel": "Wire",
+        "ts_sec": 1662986880,
+        "y": 1,
+        "pattern_type": "BIPARTITE",
+        "raw_lgb_prob": 0.0607,
+        "thgnn_prob": 0.4986
+      },
+      {
+        "tx_id": 12414,
+        "src": "123_80000061",
+        "dst": "124_800002B8",
+        "src_id": 1097,
+        "dst_id": 1183,
+        "amount_usd": 4091.75,
+        "channel": "Cheque",
+        "ts_sec": 1662987420,
+        "y": 1,
+        "pattern_type": "BIPARTITE",
+        "raw_lgb_prob": 0.0807,
+        "thgnn_prob": 0.7568
+      },
+      {
+        "tx_id": 12418,
+        "src": "122_80000354",
+        "dst": "121_80000012",
+        "src_id": 1084,
+        "dst_id": 1007,
+        "amount_usd": 4091.75,
+        "channel": "ACH",
+        "ts_sec": 1662987960,
+        "y": 1,
+        "pattern_type": "BIPARTITE",
+        "raw_lgb_prob": 0.276,
+        "thgnn_prob": 0.6069
+      },
+      {
+        "tx_id": 12423,
+        "src": "122_80000354",
+        "dst": "124_800002B8",
+        "src_id": 1084,
+        "dst_id": 1183,
+        "amount_usd": 4091.75,
+        "channel": "Wire",
+        "ts_sec": 1662988500,
+        "y": 1,
+        "pattern_type": "BIPARTITE",
+        "raw_lgb_prob": 0.3749,
+        "thgnn_prob": 0.782
+      }
+    ]
+  },
+  {
+    "case_id": 3,
+    "typology": "FAN-IN",
+    "anchor_tx_id": 13422,
+    "anchor_thgnn_prob": 0.7636,
+    "anchor_raw_lgb_prob": 0.0188,
+    "nodes": [
+      {
+        "id": 524,
+        "label": "111_8000006D",
+        "entity_id": 384
+      },
+      {
+        "id": 32,
+        "label": "100_80000371",
+        "entity_id": 253
+      },
+      {
+        "id": 1022,
+        "label": "121_800001A1",
+        "entity_id": 329
+      },
+      {
+        "id": 385,
+        "label": "108_80000054",
+        "entity_id": 10
+      },
+      {
+        "id": 323,
+        "label": "107_80000087",
+        "entity_id": 10
+      },
+      {
+        "id": 1003,
+        "label": "120_80000410",
+        "entity_id": 37
+      },
+      {
+        "id": 778,
+        "label": "116_8000003D",
+        "entity_id": 198
+      },
+      {
+        "id": 972,
+        "label": "120_80000114",
+        "entity_id": 135
+      }
+    ],
+    "edges": [
+      {
+        "tx_id": 13356,
+        "src": "111_8000006D",
+        "dst": "100_80000371",
+        "src_id": 524,
+        "dst_id": 32,
+        "amount_usd": 54.54,
+        "channel": "Cash",
+        "ts_sec": 1663064100,
+        "y": 0,
+        "pattern_type": "NORMAL",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.1598
+      },
+      {
+        "tx_id": 13396,
+        "src": "121_800001A1",
+        "dst": "108_80000054",
+        "src_id": 1022,
+        "dst_id": 385,
+        "amount_usd": 1425.14,
+        "channel": "Cash",
+        "ts_sec": 1663068720,
+        "y": 1,
+        "pattern_type": "FAN-IN",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.3619
+      },
+      {
+        "tx_id": 13400,
+        "src": "107_80000087",
+        "dst": "108_80000054",
+        "src_id": 323,
+        "dst_id": 385,
+        "amount_usd": 1341.04,
+        "channel": "Credit Card",
+        "ts_sec": 1663069200,
+        "y": 1,
+        "pattern_type": "FAN-IN",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.6566
+      },
+      {
+        "tx_id": 13410,
+        "src": "120_80000410",
+        "dst": "108_80000054",
+        "src_id": 1003,
+        "dst_id": 385,
+        "amount_usd": 1404.43,
+        "channel": "Cheque",
+        "ts_sec": 1663069680,
+        "y": 1,
+        "pattern_type": "FAN-IN",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.6667
+      },
+      {
+        "tx_id": 13417,
+        "src": "116_8000003D",
+        "dst": "108_80000054",
+        "src_id": 778,
+        "dst_id": 385,
+        "amount_usd": 1425.41,
+        "channel": "ACH",
+        "ts_sec": 1663070160,
+        "y": 1,
+        "pattern_type": "FAN-IN",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.6777
+      },
+      {
+        "tx_id": 13422,
+        "src": "100_80000371",
+        "dst": "108_80000054",
+        "src_id": 32,
+        "dst_id": 385,
+        "amount_usd": 1308.65,
+        "channel": "Cash",
+        "ts_sec": 1663070640,
+        "y": 1,
+        "pattern_type": "FAN-IN",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.7636
+      },
+      {
+        "tx_id": 13455,
+        "src": "120_80000114",
+        "dst": "108_80000054",
+        "src_id": 972,
+        "dst_id": 385,
+        "amount_usd": 3578.97,
+        "channel": "ACH",
+        "ts_sec": 1663072860,
+        "y": 0,
+        "pattern_type": "NORMAL",
+        "raw_lgb_prob": 0.0655,
+        "thgnn_prob": 0.5529
+      }
+    ]
+  },
+  {
+    "case_id": 4,
+    "typology": "OTHER_ILLICIT",
+    "anchor_tx_id": 13572,
+    "anchor_thgnn_prob": 0.7374,
+    "anchor_raw_lgb_prob": 0.1999,
+    "nodes": [
+      {
+        "id": 329,
+        "label": "107_800000C7",
+        "entity_id": 131
+      },
+      {
+        "id": 764,
+        "label": "115_80000392",
+        "entity_id": 417
+      },
+      {
+        "id": 18,
+        "label": "100_800001A6",
+        "entity_id": 2
+      },
+      {
+        "id": 1155,
+        "label": "124_800000B1",
+        "entity_id": 421
+      },
+      {
+        "id": 535,
+        "label": "111_80000158",
+        "entity_id": 332
+      },
+      {
+        "id": 334,
+        "label": "107_80000106",
+        "entity_id": 131
+      }
+    ],
+    "edges": [
+      {
+        "tx_id": 13545,
+        "src": "107_800000C7",
+        "dst": "115_80000392",
+        "src_id": 329,
+        "dst_id": 764,
+        "amount_usd": 2973.43,
+        "channel": "ACH",
+        "ts_sec": 1663080540,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.1332,
+        "thgnn_prob": 0.111
+      },
+      {
+        "tx_id": 13551,
+        "src": "107_800000C7",
+        "dst": "100_800001A6",
+        "src_id": 329,
+        "dst_id": 18,
+        "amount_usd": 3134.52,
+        "channel": "ACH",
+        "ts_sec": 1663080840,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.2078,
+        "thgnn_prob": 0.5598
+      },
+      {
+        "tx_id": 13554,
+        "src": "107_800000C7",
+        "dst": "124_800000B1",
+        "src_id": 329,
+        "dst_id": 1155,
+        "amount_usd": 3022.9,
+        "channel": "ACH",
+        "ts_sec": 1663081140,
+        "y": 1,
+        "pattern_type": "OTHER_ILLICIT",
+        "raw_lgb_prob": 0.1607,
+        "thgnn_prob": 0.5255
+      },
+      {
+        "tx_id": 13560,
+        "src": "107_800000C7",
+        "dst": "111_80000158",
+        "src_id": 329,
+        "dst_id": 535,
+        "amount_usd": 3148.96,
+        "channel": "ACH",
+        "ts_sec": 1663081440,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.1749,
+        "thgnn_prob": 0.6522
+      },
+      {
+        "tx_id": 13568,
+        "src": "115_80000392",
+        "dst": "107_80000106",
+        "src_id": 764,
+        "dst_id": 334,
+        "amount_usd": 2884.22,
+        "channel": "Wire",
+        "ts_sec": 1663082040,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.2827,
+        "thgnn_prob": 0.5192
+      },
+      {
+        "tx_id": 13572,
+        "src": "100_800001A6",
+        "dst": "107_80000106",
+        "src_id": 18,
+        "dst_id": 334,
+        "amount_usd": 3040.48,
+        "channel": "Bitcoin",
+        "ts_sec": 1663082460,
+        "y": 1,
+        "pattern_type": "OTHER_ILLICIT",
+        "raw_lgb_prob": 0.1999,
+        "thgnn_prob": 0.7374
+      },
+      {
+        "tx_id": 13579,
+        "src": "124_800000B1",
+        "dst": "107_80000106",
+        "src_id": 1155,
+        "dst_id": 334,
+        "amount_usd": 2932.22,
+        "channel": "Wire",
+        "ts_sec": 1663082880,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.1719,
+        "thgnn_prob": 0.7744
+      },
+      {
+        "tx_id": 13584,
+        "src": "111_80000158",
+        "dst": "107_80000106",
+        "src_id": 535,
+        "dst_id": 334,
+        "amount_usd": 3054.49,
+        "channel": "Bitcoin",
+        "ts_sec": 1663083300,
+        "y": 1,
+        "pattern_type": "SCATTER-GATHER",
+        "raw_lgb_prob": 0.168,
+        "thgnn_prob": 0.7839
+      }
+    ]
+  },
+  {
+    "case_id": 5,
+    "typology": "CYCLE",
+    "anchor_tx_id": 14176,
+    "anchor_thgnn_prob": 0.7088,
+    "anchor_raw_lgb_prob": 0.1096,
+    "nodes": [
+      {
+        "id": 444,
+        "label": "109_80000281",
+        "entity_id": 340
+      },
+      {
+        "id": 291,
+        "label": "106_800001D2",
+        "entity_id": 275
+      },
+      {
+        "id": 393,
+        "label": "108_80000129",
+        "entity_id": 340
+      },
+      {
+        "id": 204,
+        "label": "104_80000156",
+        "entity_id": 340
+      },
+      {
+        "id": 1070,
+        "label": "122_800001A5",
+        "entity_id": 15
+      },
+      {
+        "id": 660,
+        "label": "113_80000275",
+        "entity_id": 340
+      }
+    ],
+    "edges": [
+      {
+        "tx_id": 14107,
+        "src": "109_80000281",
+        "dst": "106_800001D2",
+        "src_id": 444,
+        "dst_id": 291,
+        "amount_usd": 153.78,
+        "channel": "ACH",
+        "ts_sec": 1663126320,
+        "y": 0,
+        "pattern_type": "NORMAL",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.088
+      },
+      {
+        "tx_id": 14128,
+        "src": "108_80000129",
+        "dst": "104_80000156",
+        "src_id": 393,
+        "dst_id": 204,
+        "amount_usd": 8564.76,
+        "channel": "Cash",
+        "ts_sec": 1663127880,
+        "y": 1,
+        "pattern_type": "CYCLE",
+        "raw_lgb_prob": 0.4985,
+        "thgnn_prob": 0.7195
+      },
+      {
+        "tx_id": 14130,
+        "src": "108_80000129",
+        "dst": "122_800001A5",
+        "src_id": 393,
+        "dst_id": 1070,
+        "amount_usd": 474.04,
+        "channel": "ACH",
+        "ts_sec": 1663128120,
+        "y": 0,
+        "pattern_type": "NORMAL",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.5788
+      },
+      {
+        "tx_id": 14168,
+        "src": "113_80000275",
+        "dst": "109_80000281",
+        "src_id": 660,
+        "dst_id": 444,
+        "amount_usd": 7466.79,
+        "channel": "Wire",
+        "ts_sec": 1663130760,
+        "y": 1,
+        "pattern_type": "CYCLE",
+        "raw_lgb_prob": 0.3621,
+        "thgnn_prob": 0.6838
+      },
+      {
+        "tx_id": 14176,
+        "src": "109_80000281",
+        "dst": "108_80000129",
+        "src_id": 444,
+        "dst_id": 393,
+        "amount_usd": 7138.54,
+        "channel": "ACH",
+        "ts_sec": 1663131480,
+        "y": 1,
+        "pattern_type": "CYCLE",
+        "raw_lgb_prob": 0.1096,
+        "thgnn_prob": 0.7088
+      }
+    ]
+  },
+  {
+    "case_id": 6,
+    "typology": "STACK",
+    "anchor_tx_id": 12543,
+    "anchor_thgnn_prob": 0.7085,
+    "anchor_raw_lgb_prob": 0.3195,
+    "nodes": [
+      {
+        "id": 756,
+        "label": "115_800002BA",
+        "entity_id": 277
+      },
+      {
+        "id": 22,
+        "label": "100_80000247",
+        "entity_id": 167
+      },
+      {
+        "id": 429,
+        "label": "109_8000001A",
+        "entity_id": 197
+      },
+      {
+        "id": 623,
+        "label": "112_8000042A",
+        "entity_id": 167
+      },
+      {
+        "id": 719,
+        "label": "114_800003FA",
+        "entity_id": 16
+      },
+      {
+        "id": 865,
+        "label": "118_8000007B",
+        "entity_id": 175
+      },
+      {
+        "id": 534,
+        "label": "111_80000143",
+        "entity_id": 226
+      }
+    ],
+    "edges": [
+      {
+        "tx_id": 12529,
+        "src": "115_800002BA",
+        "dst": "100_80000247",
+        "src_id": 756,
+        "dst_id": 22,
+        "amount_usd": 5444.97,
+        "channel": "Cash",
+        "ts_sec": 1662997620,
+        "y": 1,
+        "pattern_type": "STACK",
+        "raw_lgb_prob": 0.3947,
+        "thgnn_prob": 0.5553
+      },
+      {
+        "tx_id": 12534,
+        "src": "109_8000001A",
+        "dst": "112_8000042A",
+        "src_id": 429,
+        "dst_id": 623,
+        "amount_usd": 5281.62,
+        "channel": "Credit Card",
+        "ts_sec": 1662998280,
+        "y": 1,
+        "pattern_type": "STACK",
+        "raw_lgb_prob": 0.2905,
+        "thgnn_prob": 0.3666
+      },
+      {
+        "tx_id": 12543,
+        "src": "100_80000247",
+        "dst": "112_8000042A",
+        "src_id": 22,
+        "dst_id": 623,
+        "amount_usd": 5123.17,
+        "channel": "ACH",
+        "ts_sec": 1662998940,
+        "y": 1,
+        "pattern_type": "STACK",
+        "raw_lgb_prob": 0.3195,
+        "thgnn_prob": 0.7085
+      },
+      {
+        "tx_id": 12551,
+        "src": "100_80000247",
+        "dst": "114_800003FA",
+        "src_id": 22,
+        "dst_id": 719,
+        "amount_usd": 4969.48,
+        "channel": "Wire",
+        "ts_sec": 1662999600,
+        "y": 1,
+        "pattern_type": "STACK",
+        "raw_lgb_prob": 0.4568,
+        "thgnn_prob": 0.7677
+      },
+      {
+        "tx_id": 12559,
+        "src": "112_8000042A",
+        "dst": "118_8000007B",
+        "src_id": 623,
+        "dst_id": 865,
+        "amount_usd": 4820.38,
+        "channel": "Bitcoin",
+        "ts_sec": 1663000260,
+        "y": 1,
+        "pattern_type": "STACK",
+        "raw_lgb_prob": 0.4373,
+        "thgnn_prob": 0.7198
+      },
+      {
+        "tx_id": 12574,
+        "src": "112_8000042A",
+        "dst": "111_80000143",
+        "src_id": 623,
+        "dst_id": 534,
+        "amount_usd": 474.77,
+        "channel": "ACH",
+        "ts_sec": 1663001280,
+        "y": 0,
+        "pattern_type": "NORMAL",
+        "raw_lgb_prob": 0.0188,
+        "thgnn_prob": 0.5511
+      }
+    ]
+  }
+]
